@@ -1,0 +1,12 @@
+# Personal sound backups exported from Settings (contain raw audio)
+Backtalk-*.json
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# In case Node tooling is ever added for tests or checks
+node_modules/
