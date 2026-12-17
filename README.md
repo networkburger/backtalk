@@ -19,7 +19,7 @@ From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open
 1. Put the site files in the root of a GitHub repository. Include the hidden `.nojekyll` file. Keep personal backups out of the repository.
 2. In **Settings → Pages**, choose **Deploy from a branch**, the branch containing these files and **/ (root)**. Save.
 3. Open the published HTTPS address. The relative URLs support a project path such as `/backtalk/`.
-4. For later releases, change the cache version in [sw.js](sw.js) when updating assets. Close all open copies and reopen online to activate the update.
+4. For later releases, update the cache version in [sw.js](sw.js) and the Settings version in [index.html](index.html) together. Close all open copies and reopen online to activate the update.
 
 ## Install and back up
 
