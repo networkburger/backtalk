@@ -12,7 +12,7 @@ test('ten distinct colours and playable starter sounds', () => {
     assert(samples.every((v) => Math.abs(v) <= 1))
   })
 })
-test('trim leaves padding, preserves full audio and limits gain', () => {
+test('auto-trim selects a loud transient with padding and preserves all samples', () => {
   const samples = new Float32Array(1000)
   const audio = {
     numberOfChannels: 1,
@@ -20,13 +20,14 @@ test('trim leaves padding, preserves full audio and limits gain', () => {
     sampleRate: 1000,
     getChannelData: () => samples,
   }
-  assert.equal(recording(audio).end, 1000)
-  samples.fill(0.1, 300, 700)
+  assert.equal(recording(audio).end, samples.length)
+  samples[0] = 0.01
+  samples[500] = 1
+  samples[999] = -0.01
   const take = recording(audio)
-  assert.equal(take.start, 180)
-  assert.equal(take.end, 820)
-  assert.equal(take.samples.length, 1000)
-  assert(Math.abs(take.samples[500] - 0.3) < 0.001)
+  assert.equal(take.start, 380)
+  assert.equal(take.end, 621)
+  assert.deepEqual(take.samples, samples)
 })
 test('backup validates every pad before restore', async () => {
   const data = pads.map(([label]) => ({

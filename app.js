@@ -258,7 +258,13 @@ async function record(previous) {
   capturing(true, 'Starting recording')
   $('finish').focus()
   try {
-    take.stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    take.stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+      },
+    })
     if (take !== session) {
       release(take)
       return

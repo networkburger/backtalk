@@ -1,4 +1,4 @@
-const cacheName = 'backtalk-v12'
+const cacheName = 'backtalk-v14'
 const assets = [
   './',
   './index.html',

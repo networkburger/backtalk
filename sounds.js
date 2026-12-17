@@ -144,14 +144,13 @@ export function recording(audio) {
   }
   let peak = 0
   for (const value of samples) peak = Math.max(peak, Math.abs(value))
-  // Limit quiet-clip amplification to avoid boosting room noise excessively.
+  // Estimate the trim threshold as before, without applying gain to the take.
   const gain = peak < 0.01 ? 1 : Math.min(3, 0.82 / peak)
-  for (let i = 0; i < samples.length; i++) samples[i] *= gain
-  const threshold = Math.max(0.015, peak * gain * 0.035)
+  const threshold = Math.max(0.015 / gain, peak * 0.035)
   const padding = Math.round(audio.sampleRate * 0.12)
   const loud = (value) => Math.abs(value) > threshold
-  const first = samples.findIndex(loud),
-    last = samples.findLastIndex(loud)
+  const first = samples.findIndex(loud)
+  const last = samples.findLastIndex(loud)
   return {
     samples,
     rate: audio.sampleRate,
